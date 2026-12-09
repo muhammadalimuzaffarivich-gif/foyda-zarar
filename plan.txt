@@ -1,0 +1,33 @@
+Agar siz VS Code ichidagi sun'iy intellekt (masalan, GitHub Copilot, Cursor, Cline yoki Continue kabi AI yordamchilar) ga “xuddi mana shu saytni o‘zing noldan yaratib ber” deb buyruq (prompt) bermoqchi bo‘lsangiz, quyidagi tayyor matnni nusxalab unga yuborishingiz mumkin.
+
+VS Code AI yordamchisi uchun tayyor buyruq (Prompt):
+Menga index.html faylida yagona sahifali, zamonaviy va mobil qurilmalarga mos (responsive) "BarakaMarket" nomli onlayn oziq-ovqat do‘koni saytini yaratib ber. Dizayn uchun Tailwind CSS (CDN) va Font Awesome (CDN) ikonkalari ishlatilsin.
+
+Sayt tuzilishi va talablari:
+
+Yuqori ma'lumot paneli (Top bar): Manzil (Farg‘ona viloyati, Buvayda tumani, Ko‘tarma qishlog‘i), telefon raqam (+998 91 205 70 13) va "150 000 so'mdan oshsa yetkazib berish BEPUL" yozuvi bo‘lsin.
+
+Header (Sarlavha): Yashil (emerald-600) rangdagi logotip (BarakaMarket), navigatsiya menyusi (Bosh sahifa, Mahsulotlar, Afzalliklar, Aloqa), qo‘ng‘iroq tugmasi hamda mahsulotlar sonini jonli ko‘rsatib turuvchi Savatcha tugmasi bo‘lsin.
+
+Hero bo‘lim: Ko‘tarma qishlog‘i bo‘ylab 30–45 daqiqada tezkor yetkazib berish haqida sarlavha, chiroyli rasm va "Xaridni boshlash" tugmasi joylashsin.
+
+Mahsulotlar katalogi (JavaScript orqali):
+
+Qidiruv maydoni (mahsulot nomi bo‘yicha qidirish) va toifalar filtri (Barchasi, Meva va Sabzavotlar, Sut mahsulotlari, Non va Pishiriqlar, Ichimliklar) ishlasin.
+
+Katalogda 7 ta mahsulot bo‘lsin: Qizil Olma (14 000 so'm), Sarxil Pomidor (18 000 so'm), Yangi Bodring (12 000 so'm), Tabiiy Qaymoq (35 000 so'm), Uy Suti (9 000 so'm), Issiq Tandir Non (5 000 so'm), Tabiiy Olma Sharbati (16 000 so'm).
+
+Interaktiv Savatcha (Yon panel / Modal):
+
+Savatchaga qo‘shilgan mahsulotlar sonini + va - tugmalari bilan o‘zgartirish, umumiy summani hisoblash (150 000 so‘mgacha yetkazib berish 10 000 so‘m, undan oshsa bepul) funksiyasi bo‘lsin.
+
+Buyurtmani tasdiqlash formasi (Ism, Telefon raqam, Manzil — manzil avtomatik Farg‘ona viloyati, Buvayda tumani, Ko‘tarma qishlog‘i deb to‘ldirilgan bo‘lsin) yuborilganda ekranga tasdiqlash xabari chiqsin va savatcha tozalansin.
+
+Afzalliklar va Footer: Do‘konning 3 ta asosiy afzalligi hamda pastki qismda manzil (Farg‘ona viloyati, Buvayda tumani, Ko‘tarma qishlog‘i), ish vaqti va +998 91 205 70 13 raqami ko‘rsatilsin.
+
+Buni VS Code'da qanday ishlatasiz?
+VS Code'da index.html faylini oching.
+
+AI Chat oynasini oching (masalan, Copilot uchun Ctrl + Alt + I yoki chap/o‘ng paneldagi chat belgisi).
+
+Yuqoridagi matnni nusxalab, chatga tashlang va Enter bosing — AI kodni avtomatik yozib beradi.
