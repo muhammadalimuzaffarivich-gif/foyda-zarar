@@ -21,7 +21,7 @@
       background: white;
       box-shadow: 0 2px 8px #0f172a0d;
     }
-    form { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; }
+    form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: end; gap: 12px; }
     label { display: grid; gap: 8px; font-size: 14px; font-weight: 700; }
     input, button {
       min-height: 44px;
@@ -60,11 +60,14 @@
 
     <section class="panel">
       <form id="entryForm">
-        <label for="soldPrice">Sotilgan narx (so‘m)
-          <input id="soldPrice" type="number" min="0" step="1" placeholder="Masalan: 100000" required>
+        <label for="quantity">Miqdori (kilogramm)
+          <input id="quantity" type="number" min="0" max="50" step="any" placeholder="Masalan: 10" required>
         </label>
-        <label for="incomingPrice">Kirib kelgan narx (so‘m)
-          <input id="incomingPrice" type="number" min="0" step="1" placeholder="Masalan: 80000" required>
+        <label for="soldPricePerKg">Sotish narxi (1 kilogramm uchun, so‘m)
+          <input id="soldPricePerKg" type="number" min="0" step="1" placeholder="Masalan: 5500" required>
+        </label>
+        <label for="incomingPricePerKg">Kirib kelgan narx (1 kilogramm uchun, so‘m)
+          <input id="incomingPricePerKg" type="number" min="0" step="1" placeholder="Masalan: 4000" required>
         </label>
         <button type="submit">Saqlash</button>
       </form>
@@ -132,18 +135,21 @@
 
     document.getElementById('entryForm').addEventListener('submit', event => {
       event.preventDefault();
-      const soldPrice = Number(document.getElementById('soldPrice').value);
-      const incomingPrice = Number(document.getElementById('incomingPrice').value);
-      if (!Number.isFinite(soldPrice) || !Number.isFinite(incomingPrice) || soldPrice < 0 || incomingPrice < 0) {
-        document.getElementById('soldPrice').setCustomValidity('Narxlarni to‘g‘ri kiriting.');
-        document.getElementById('soldPrice').reportValidity();
+      const quantity = Number(document.getElementById('quantity').value);
+      const soldPricePerKg = Number(document.getElementById('soldPricePerKg').value);
+      const incomingPricePerKg = Number(document.getElementById('incomingPricePerKg').value);
+      if (![quantity, soldPricePerKg, incomingPricePerKg].every(value => Number.isFinite(value) && value >= 0) || quantity > 50) {
+        document.getElementById('quantity').setCustomValidity('Miqdorni 0 dan 50 kilogrammgacha kiriting.');
+        document.getElementById('quantity').reportValidity();
         return;
       }
 
+      const soldPrice = soldPricePerKg * quantity;
+      const incomingPrice = incomingPricePerKg * quantity;
       records.push({
         soldPrice,
         incomingPrice,
-        profit: soldPrice - incomingPrice,
+        profit: (soldPricePerKg - incomingPricePerKg) * quantity,
         date: localDateKey(new Date())
       });
       localStorage.setItem(storageKey, JSON.stringify(records));
@@ -151,7 +157,7 @@
       render();
     });
 
-    ['soldPrice', 'incomingPrice'].forEach(id => {
+    ['quantity', 'soldPricePerKg', 'incomingPricePerKg'].forEach(id => {
       document.getElementById(id).addEventListener('input', event => event.target.setCustomValidity(''));
     });
     render();
